@@ -11,9 +11,6 @@ submit_btn_2.addEventListener('click', function(evt) {
         name_json['recommId'] = recommId;
         check_database(name_json);
     }
-    else {
-        evt.click();
-    }
 });
 
 function check_database(name_json) {
@@ -21,9 +18,9 @@ function check_database(name_json) {
     $.ajax({
         url: 'check_reviewer_name',
         type: 'POST',
-        contentType: 'application/json',
         xhrFields: { withCredentials: true },
-        data: JSON.stringify(name_json),
+        data: name_json,
+        dataType: 'json',
         success: function(response) {
             let success = response['success'];
             if (success) {
@@ -35,8 +32,8 @@ function check_database(name_json) {
                 submit_btn_2.click();
             }
         },
-        error: function(error) {
-            console.log('Error: ', error);
+        error: function(jqXHR, textStatus, errorThrown) {
+            console.log('Error: ', jqXHR.status, textStatus, errorThrown);
         }
     })
 }
